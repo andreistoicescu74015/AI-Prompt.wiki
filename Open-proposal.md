@@ -42,9 +42,9 @@ Reason: the Claude Code best practices advice to clear after two failed correcti
 
 ## Change to rule 3
 
-Replace "The body says what and why; the diff already says how." with:
+The sentence about breaking changes stays. After it, replace "The body says what and why; the diff already says how." with:
 
-> One line. Add a body only when I ask for one or the change would be misread without it.
+> Otherwise the message is one line: add a body only when I ask for one or the change would be misread without it.
 
 Reason: the author's practice in several projects is a single line. This changes an existing rule, so it is listed apart from the additions.
 
