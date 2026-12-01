@@ -40,6 +40,14 @@ All of this is advice from Anthropic's guides.
 - Avoid hard numeric limits on style. The Fable 5.2 guide says a limit such as "one instruction per sentence, in 20 words or fewer" can make the prose choppy.
 - Delete a caution when its reason no longer holds.
 
+## A personal section
+
+`setup-claude-code.md` installs rules that suit anyone. Facts about one person and one machine go in a section of their own below the rules, kept only in the installed file: the language for chat and for files, which decisions the model takes alone, what may leave the machine, and the pitfalls of the tools installed. The setup prompt leaves such a section untouched when it runs again.
+
+The table above is the reason to keep these facts in the global file. The project memory is separate for each project and reaches no subagent, so a fact saved there has to be learned again elsewhere.
+
+Give each machine fact the date it was checked. A fact about installed tools stops being true after one install.
+
 ## When an edit takes effect
 
 Claude Code reads the file at session start and keeps it in memory. After you edit it, run `/clear` or `/compact`, or restart, to load the new version.

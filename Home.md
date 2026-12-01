@@ -1,4 +1,4 @@
-The repository holds two things. `setup-claude-code.md` is a prompt that installs a set of rules as `~/.claude/CLAUDE.md`, the file Claude Code loads in every session. `check-claude-code.py` runs the same prompt with and without that file and counts how often the output breaks the rules.
+The repository holds two things. `setup-claude-code.md` is a prompt that installs five rules as `~/.claude/CLAUDE.md`, the file Claude Code loads in every session. `check-claude-code.py` runs the same prompt with and without that file and counts how often the output breaks the rules.
 
 This wiki explains why the rules say what they say, and what is known about writing requests, delegating work to subagents and keeping token use down in Claude Code.
 
@@ -34,4 +34,4 @@ The Claude Code documentation pages carry no date. They were read on 1 December 
 | Use it efficiently | [Cost](Cost) | Effort, the prompt cache, long sessions, and what an instruction file cannot change. |
 | Use it efficiently | [How the instruction file loads](How-the-instruction-file-loads) | Who receives the file, how strictly it is followed, how long it should be, and how to measure a rule. |
 | The rules here | [Where rule 1 comes from](Where-rule-1-comes-from) | The writing rules, their sources, and what was left out. |
-| The rules here | [Open proposal](Open-proposal) | Changes to the rules that are written and not yet applied. |
+| The rules here | [Where rule 5 comes from](Where-rule-5-comes-from) | The delegation rule, the reason for each sentence, and what was left out. |

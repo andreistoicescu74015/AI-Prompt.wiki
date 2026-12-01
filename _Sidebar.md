@@ -5,4 +5,4 @@
 - [Cost](Cost)
 - [How the instruction file loads](How-the-instruction-file-loads)
 - [Where rule 1 comes from](Where-rule-1-comes-from)
-- [Open proposal](Open-proposal)
+- [Where rule 5 comes from](Where-rule-5-comes-from)

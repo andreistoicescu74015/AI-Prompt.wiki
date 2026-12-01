@@ -58,7 +58,7 @@ When the call names neither:
 
 The sources read for this page contain no test of a subagent task on which `xhigh` gives nothing, and none that compares a smaller model with Opus or Fable on subagent work. The advice to go lower comes without figures. One mechanism argues against lowering effort for research: the result depends on how many sources the subagent opens, and lower effort means fewer tool calls.
 
-The [open proposal](Open-proposal) therefore keeps subagents on Fable or Opus at the effort level saved for that model, and lowers neither to save tokens. Anthropic's advice for changing that is to "Run an effort sweep on your own evals": one brief with checks that can be scored, several runs at each level, the score and the token count side by side.
+[Rule 5](Where-rule-5-comes-from) therefore keeps subagents on Fable or Opus at the effort level saved for that model, and lowers neither to save tokens. Anthropic's advice for changing that is to "Run an effort sweep on your own evals": one brief with checks that can be scored, several runs at each level, the score and the token count side by side.
 
 ## Review by a second agent
 

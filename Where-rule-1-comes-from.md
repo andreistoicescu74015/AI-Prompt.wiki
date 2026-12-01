@@ -1,4 +1,4 @@
-Rule 1, "How you write", is about 875 words of the instruction file. It asks the model to avoid the habits that make text read as machine output: decorative punctuation, claims of importance, vague sources, stock sentence shapes, and text about the text.
+Rule 1, "How you write", is about 940 words of the instruction file. It asks the model to avoid the habits that make text read as machine output: decorative punctuation, claims of importance, vague sources, stock sentence shapes, and text about the text.
 
 ## The chain of sources
 
@@ -16,7 +16,13 @@ Rule 1 keeps the opposite instruction: "When you do not know something, say so r
 
 Rule 1 also keeps one pattern humanizer removed. Version 3.0.0 dropped synonym cycling, which according to its changelog Wikipedia now lists as a human habit or as historical. Rule 1 still says to repeat a word rather than cycle through synonyms.
 
-Three things humanizer has and rule 1 lacks are in the [open proposal](Open-proposal): the closing offer of more work, the last line that restates the verdict, and the instruction to fix a flagged sentence by restating its point.
+## What rule 1 adds beyond 3.1.0
+
+Three things come from the current skill. The first is its list of what replaces a dash: "Replace each dash with a period, comma, colon, or parentheses, or rewrite the sentence." The second is a pair of endings, the closing offer of more work and the last line that restates the verdict. The third is step 4 of its procedure, "State each point directly instead of patching flagged phrases one at a time."
+
+One ban is the author's own: characters that cannot be typed on a keyboard when editing a file by hand, such as the ellipsis character, box-drawing and the multiplication sign.
+
+Two things were left out. A list of Romanian words that sell was not added, because the script measures English only and the effect of the list could not be checked. The sentences in rule 1 that repeat a neighbour, about 150 words by one estimate, were not cut, because a cut should follow a measurement with the script, before and after.
 
 ## What is known about the patterns
 

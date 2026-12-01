@@ -84,3 +84,15 @@ The last row sets the limit of this section: wording the question neutrally remo
 | A magic phrase: "take a deep breath and work step by step" | The gain was measured on PaLM 2 in 2023: 80.2% on GSM8K against 71.8% for "Let's think step by step" (measured; Yang et al., "Large Language Models as Optimizers", arXiv 2309.03409, 7 September 2023). For reasoning models OpenAI recommends to "keep prompts simple and direct" and to "avoid chain-of-thought prompts" (advice). Test the effect on the model you use. |
 | All the context you have | Relevant, ordered context helps. Duplicates and outdated material take attention away from it (advice, both courses). |
 | The requirements spread over several messages | See the 39% figure above. Give one complete brief, then split only the execution. |
+
+## What rule 2 asks of the model
+
+Three sentences in rule 2 of the instruction file turn steps from this page into things the model does without being asked.
+
+| Rule 2 says | Step on this page |
+|---|---|
+| Report each stated check as pass, fail or not verifiable, with the command output or the quoted passage beside it. | Acceptance |
+| Give a verdict, then the strongest case against it and the evidence that would change it. Change the verdict for new evidence, not for pushback. | Asking for an opinion |
+| When the same correction has failed twice, say that a new session would do better and list what to carry into it. | A new conversation |
+
+The rule does not tell the model to rerun a failed check after a correction. The Opus 5 guide says instructions to re-check "compound with the model's own behavior and add cost without improving results."
