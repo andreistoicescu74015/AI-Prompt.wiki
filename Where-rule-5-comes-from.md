@@ -39,4 +39,6 @@ Rule 5, "How you work with more than one agent", is good practice in six short p
 
 `check-claude-code.py` measures rule 1 and literal strings, so it cannot tell whether a brief was complete. The check for rule 5 is reading a transcript: no Agent call names `sonnet` or `haiku` or a lowered effort level unless the user asked, and the reply after a multi-agent run says which agents ran and on which model.
 
-One probe session on 1 December 2026, with an earlier version of the rule installed and a request for two subagents: both calls named `opus` and neither named an effort level, and the reply gave the number of agents and the model. The probe had no run without the rule to compare against, and the built-in Explore agent would have run on Opus under a Fable session anyway, so it shows that the behaviour matches the rule and not that the rule caused it.
+One probe session on 1 December 2026, with this rule installed and a request for two subagents: both calls named `opus` and neither named an effort level. The main conversation then checked each result itself, with a file search and a line count of its own, and its reply ended by saying that two agents had run, both on `opus`. A probe with an earlier version of the rule, which lacked the sentence about checking evidence, had ended with the remark that the figures came from the subagents and had not been checked.
+
+These are two single runs. The built-in Explore agent would have run on Opus under a Fable session anyway, so the model choice matches the rule without showing that the rule caused it.
