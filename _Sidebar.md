@@ -1,0 +1,7 @@
+- [Home](Home)
+- [How the instruction file loads](How-the-instruction-file-loads)
+- [Writing a request](Writing-a-request)
+- [Delegating to subagents](Delegating-to-subagents)
+- [Cost](Cost)
+- [Where rule 1 comes from](Where-rule-1-comes-from)
+- [Open proposal](Open-proposal)

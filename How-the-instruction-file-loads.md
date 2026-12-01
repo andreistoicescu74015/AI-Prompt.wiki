@@ -1,0 +1,62 @@
+`~/.claude/CLAUDE.md` is a text file of instructions. Claude Code reads it when a session starts and places it in the context window before your first message. A project can have its own `CLAUDE.md` as well. Claude Code joins all of them together, and the file closest to the folder you started in is read last.
+
+## Who receives it
+
+| Reader | Gets `CLAUDE.md` | Gets the project memory |
+|---|---|---|
+| Main conversation | yes | yes, the first 200 lines or 25 KB of `MEMORY.md` |
+| General-purpose subagent | yes | no |
+| Explore and Plan subagents | no | no |
+| Fork | yes, it copies the parent conversation | yes |
+
+The sub-agents page says "Explore and Plan start without your CLAUDE.md files and the git status snapshot to keep research fast and inexpensive." The memory page says "The main conversation's auto memory isn't loaded into subagents; the exception is a fork".
+
+Two things follow. A fact that lives only in the project memory never reaches a subagent unless the main conversation writes it into the task. A rule in `CLAUDE.md` reaches general-purpose subagents, and they read "I" and "me" in that file as if the agent that called them were the user. The documentation gives one way to reach Explore and Plan: "restate it in the prompt you give Claude when delegating."
+
+## How strictly it is followed
+
+The file is advice to the model. The memory page says "Claude treats CLAUDE.md files as context, not enforced configuration", and "there's no guarantee of strict compliance, especially for vague or conflicting instructions." When two instructions contradict each other, "Claude may pick one arbitrarily."
+
+A rule that must hold every time belongs in a mechanism Claude Code enforces, such as a permission rule in the settings file.
+
+## How long it should be
+
+| Claim | Kind | Source |
+|---|---|---|
+| "target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence." | advice | Claude Code docs, memory page |
+| "every line in it takes a little of Claude's attention on every task, whether it's relevant or not." | advice | Claude Code docs, best practices |
+| With 500 keyword instructions in one prompt, the best of 20 models followed 68% of them, and models favoured the instructions that came first. | measured | Jaroslawicz et al., "How Many Instructions Can LLMs Follow at Once?", arXiv 2507.11538, 15 July 2025 |
+| Repository context files did not generally raise the task success of coding agents and raised cost by over 20% on average. The agents did follow the instructions in the files. | measured | Gloaguen et al., "Evaluating AGENTS.md", arXiv 2602.11988, 12 February 2026 |
+
+The two studies measure different things from a personal rules file. The first counts simple keyword instructions in a report-writing task. The second tests files that describe a repository. Both point the same way as the advice: each added line has a cost, so a line stays only if it changes what the model does.
+
+## How to word a rule
+
+All of this is advice from Anthropic's guides.
+
+- State the scope and the reason. The Fable 5.2 guide says the model "treats an instruction that contains 'never' as absolute", and recommends to "rewrite absolute rules with their scope and reason."
+- Do not add emphasis. The best practices page says "piling on emphasis mostly makes Claude over-apply the rule."
+- Show what you want. The Opus 5 guide says "Positive examples of the communication style you want tend to be more effective than instructions about what not to do."
+- Avoid hard numeric limits on style. The Fable 5.2 guide says a limit such as "one instruction per sentence, in 20 words or fewer" can make the prose choppy.
+- Delete a caution when its reason no longer holds.
+
+## When an edit takes effect
+
+Claude Code reads the file at session start and keeps it in memory. After you edit it, run `/clear` or `/compact`, or restart, to load the new version.
+
+## How to see what loaded
+
+`/context` lists what is in the context window, including which `CLAUDE.md` and memory files loaded. `/memory` opens those files.
+
+## How to measure a rule
+
+`check-claude-code.py` runs one prompt several times in two conditions: normally, and with `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`, which starts Claude Code without any `CLAUDE.md`. It then counts rule 1 violations in each condition.
+
+```
+python check-claude-code.py "Write a 500-word launch announcement for a caching library. Include three headed sections." -n 3
+python check-claude-code.py "Does the cache here handle expiry? Check." --expect "Assumption:" --tools "Read LS Glob Grep"
+```
+
+A rule that scores the same in both conditions changes nothing: the default behaviour already covers it, or the rule never fires. `--expect` checks a rule that requires a literal string, such as the "Assumption:" line of rule 2.
+
+The script has limits. Of its 17 markers, seven are exact counts (em dash, en dash, curly quote, emoji, Title Case heading, bold label with a colon, horizontal rule). The other ten are patterns that miss cases, so a zero there means "not detected". The word patterns are English, so the script does not measure Romanian text. It cannot measure rules about behaviour, such as how a subagent is briefed.
