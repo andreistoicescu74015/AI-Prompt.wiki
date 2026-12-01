@@ -2,6 +2,18 @@ A request to a model works like a specification handed to a colleague who has se
 
 The four letters of CORT (context, objective, requirements, target output) come from a prompt engineering module in Roweb's training on software development with AI. The acceptance criteria, the rule for missing information and the steps after the answer come from Viorel Spinu's course on working with AI (version 5.0, 11 July 2026, lessons 3 to 12). The evidence tables come from the papers and vendor guides named in them.
 
+For studying from course material, the tutor profile in `setup-notebook-for-student.md` has its own commands. This page covers the rest: code, documents, research and decisions.
+
+## At a glance
+
+```
+before          1 context  2 objective  3 requirements  4 form  5 checks  6 missing information
+small request   only 2 and 5
+large task      the gaps and assumptions, an approved spec, then the work in stages
+after           7 acceptance  8 targeted correction  9 new conversation
+an opinion      no author, for and against, the strongest objection
+```
+
 ## Before you send
 
 | Part | What you write | Question to check it |
@@ -25,7 +37,7 @@ P A - L U is under 1e-12, and L has 1 on the diagonal.
 Missing information: if the task statement leaves something open, ask before you write.
 ```
 
-For a small request, the objective and one check are enough. Add the rest when the answer comes back different from what you wanted, and add exactly what was missing. This shortcut is the author's own and appears in neither course.
+For a small request, the objective and one check are enough. Add the rest when the answer comes back different from what you wanted, and add exactly what was missing. A request sent again unchanged makes the model guess again. The shortcut of two parts is the author's own and appears in neither course.
 
 In Claude Code, part of steps 1, 3 and 6 is written once, in `CLAUDE.md`. The request then carries the objective, the checks and the files it is about.
 
@@ -40,9 +52,19 @@ Before you begin, say what information you lack and which part of the result eac
 Where you can continue without me, write the assumption. Do not start the work.
 ```
 
-Answer the items that change the result and approve the assumptions. Then ask for a short specification: what is delivered and for whom, from which sources, by which checks, how missing information is marked, which assumptions wait for approval. The Claude Code best practices page gives the same advice for large features: have the model interview you, write a spec, then start a fresh session to build it.
+Answer the items that change the result and approve the assumptions. If the model asks about every detail, ask for the questions grouped by the part of the result each one changes. Then ask for the specification:
+
+```
+Write the specification in five lines: what you deliver and for whom, from which sources, by which
+checks I verify it, how you mark missing information, which assumptions I have to approve.
+Wait for my confirmation.
+```
+
+The Claude Code best practices page gives the same advice for large features: have the model interview you, write a spec, then start a fresh session to build it.
 
 Split the execution into stages only where one stage needs the result of the one before. Between stages, verify something you can see.
+
+Give an example when a rule is easier to show than to describe: a tone, a structure, a classification. Start without one. Add one when you see what the model missed, and say what to take from it, because the model can treat any detail of the example as a rule (Spinu's course, lesson 7). Anthropic's prompting guide starts from the other end and recommends three to five examples for best results. Both are advice, and neither comes with a measurement.
 
 ## After the answer
 
@@ -66,7 +88,12 @@ A new conversation. Start one when the goal has changed, when two rules contradi
 
 ## Asking for an opinion
 
-Do not say the idea is yours. Ask for the case for and against, each with the evidence that would settle it, then the strongest objection.
+Do not say the idea is yours. Ask in one message for the case for and against, then the strongest objection:
+
+```
+Evaluate this proposal: <the proposal>. Give the arguments for and against, each with the evidence
+to check. Which is the strongest objection, and what evidence would weaken it?
+```
 
 | Claim | Kind | Source |
 |---|---|---|
