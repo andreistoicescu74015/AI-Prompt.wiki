@@ -2,6 +2,7 @@
 - [How a model works](How-a-model-works)
 - [Writing a request](Writing-a-request)
 - [Delegating to subagents](Delegating-to-subagents)
+- [Review by a second agent](Review-by-a-second-agent)
 - [Cost](Cost)
 - [How the instruction file loads](How-the-instruction-file-loads)
 - [Where rule 1 comes from](Where-rule-1-comes-from)

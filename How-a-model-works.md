@@ -34,7 +34,7 @@ What it changes: when you want a judgment, leave out whose idea it is and ask fo
 
 Without external feedback, models struggle to correct their own reasoning (measured on 2023 models; Huang et al., arXiv 2310.01798). The mistakes of different models grow more alike as the models get stronger (measured; Goel et al., arXiv 2502.04313).
 
-What it changes: a test that ran, a total you recomputed or a source you opened counts as a check. A second answer from the same model counts for little. See [Delegating to subagents](Delegating-to-subagents) for review by a second agent.
+What it changes: a test that ran, a total you recomputed or a source you opened counts as a check. A second answer from the same model counts for little. See [Review by a second agent](Review-by-a-second-agent).
 
 ## The same input can give different output
 

@@ -66,7 +66,7 @@ The advice that follows: "Use `/clear` to start fresh when switching to unrelate
 
 `CLAUDE.md` is text in the context. It can tell the main conversation which model and effort level to pass when it starts a subagent, and when to start one. Whether the model does so is not guaranteed; see [How the instruction file loads](How-the-instruction-file-loads).
 
-The savings that cost no quality are the ones on this page that do not touch effort or model: keep one model and one effort level for the whole session, clear between unrelated tasks, and do not let the model start review agents on its own. The last one is measured; see [Delegating to subagents](Delegating-to-subagents).
+The savings that cost no quality are the ones on this page that do not touch effort or model: keep one model and one effort level for the whole session, clear between unrelated tasks, and do not let the model start review agents on its own. The last one is measured; see [Review by a second agent](Review-by-a-second-agent).
 
 It cannot change the model or the effort of the main conversation, the cache lifetime, or the length of the session. Those are set with `/model`, `/effort`, the settings file, and `/clear`.
 

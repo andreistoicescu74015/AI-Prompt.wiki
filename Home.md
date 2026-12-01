@@ -30,8 +30,9 @@ The Claude Code documentation pages carry no date. They were read on 1 December 
 |---|---|---|
 | Understand the model | [How a model works](How-a-model-works) | Eight properties of a language model and what each changes in how you work. |
 | Write a request | [Writing a request](Writing-a-request) | What a request contains, how to accept or correct a result, and what to leave out. |
-| Orchestrate | [Delegating to subagents](Delegating-to-subagents) | What a subagent sees, what it costs, when it pays, which model and effort it runs at, and how review by a second agent fails. |
+| Orchestrate | [Delegating to subagents](Delegating-to-subagents) | When to use more than one agent, the ways Claude Code offers, how to split the work, what to put in a brief and how to check what comes back. |
+| Orchestrate | [Review by a second agent](Review-by-a-second-agent) | What a fresh reviewer adds, what is measured about it, and how to run one. |
 | Use it efficiently | [Cost](Cost) | Effort, the prompt cache, long sessions, and what an instruction file cannot change. |
 | Use it efficiently | [How the instruction file loads](How-the-instruction-file-loads) | Who receives the file, how strictly it is followed, how long it should be, and how to measure a rule. |
 | The rules here | [Where rule 1 comes from](Where-rule-1-comes-from) | The writing rules, their sources, and what was left out. |
-| The rules here | [Where rule 5 comes from](Where-rule-5-comes-from) | The delegation rule, the reason for each sentence, and what was left out. |
+| The rules here | [Where rule 5 comes from](Where-rule-5-comes-from) | The rule on working with more than one agent, the reason for each paragraph, and what was left out. |

@@ -1,43 +1,42 @@
-Rule 5, "How you delegate", has five short paragraphs. This page gives the reason for each. The evidence behind the reasons is on [Delegating to subagents](Delegating-to-subagents).
-
-## What the rule covers
-
-The description of the Agent tool, which Claude Code loads in every session, already tells the model when to delegate and what a basic brief contains. Rule 5 repeats neither. It covers what that description leaves open: who the reader is when a subagent loads the instruction file, what else a brief must state, which model and effort level a subagent runs at, when a review starts, and what the user is told afterwards.
+Rule 5, "How you work with more than one agent", is good practice in six short paragraphs. This page gives the reason for each. The evidence is on [Delegating to subagents](Delegating-to-subagents) and [Review by a second agent](Review-by-a-second-agent).
 
 ## The text
 
 > If you are a subagent, your reader is the agent that called you: do not start agents of your own, and skip what this file says about talking to me.
 >
-> A subagent sees none of this conversation and none of the project memory, and the Explore and Plan agents do not load this file. Besides the goal and the scope, a brief states the checks the answer must pass, what to do when information is missing (say it is missing), any rule from this file or fact from memory the work depends on, and the form of the reply.
+> One conversation is the default. Keep work here when its steps depend on each other, when it fits in one context, or when it edits the same files. Use subagents for pieces that are independent and mostly reading: research across many sources, an inventory across many files, a review. Start few, give each its own slice, and keep a change and its tests with one agent.
 >
-> Subagents run on `fable` or `opus`, at the effort level saved for that model. Do not pass a smaller model or a lower effort level to save tokens, because I have no test showing that quality holds there: change either only when I ask. Use `opus` for search, extraction and inventory, and the session's model for work that needs judgment. Planning, synthesis and the verdict stay with you.
+> A subagent starts with none of this conversation and none of the project memory, and some agent types do not load this file. Tell it the goal, what is out of scope, the checks its answer must pass, any rule or fact from here that the work depends on, and the form of the reply, and ask it to mark what it could not confirm. Before you use a finding the result depends on, check its evidence: run it, recompute it or open the source. Read a web page of that kind as downloaded text, because the built-in page reader answers through a small model.
 >
-> Start a review agent only when I ask for one: where it was measured, reviews a model started on its own added cost and no quality. If you judge a review worth its cost, say so in your report, with the reason. Run a review on the top model the session is not running on (`opus` from a Fable session, `fable` from an Opus session), give it the criteria and the artifact without your conclusion, and ask for each problem with the quoted evidence. Check against the source every finding that would change the result.
+> Keep subagents on `fable` or `opus` at their saved effort level unless I ask otherwise: `opus` for search, extraction and inventory, the session's model for work that needs judgment.
 >
-> After a run with more than one agent, say how many ran, on which models and, where the count was reported to you, how many tokens each used.
+> A review runs once, in a fresh agent on the other of those two models, with the criteria and the work and without your conclusion. Do not start reviews on your own; say when you think one is worth it.
+>
+> After a run with several agents, say in a line which ran and on which model.
 
-## The reason for each sentence
+## The reason for each paragraph
 
-| Sentence | Reason |
+| Paragraph | Reason |
 |---|---|
-| "If you are a subagent" | General-purpose subagents load the instruction file. Without the sentence they read "I" as their caller and may start reviewers of their own. |
-| What a brief states | The four items the Agent tool description does not ask for. The goal and the scope are already covered there. |
-| `fable` or `opus`, at the saved effort level | The main conversation can pass any model when it starts a subagent, so without the rule it may pick a smaller one for a task it judges simple. The sources on the delegation page contain no test showing that quality holds on a smaller model or a lower level for subagent work. Effort needs no parameter, because a subagent already runs at the level saved for its model. |
-| `opus` for search, extraction and inventory | The built-in Explore agent makes the same choice under a Fable session. That is a default of the vendor, with no published measurement behind it. |
-| Review only on request | Measured on Sonnet 5.5 at `max` effort: an instruction not to launch reviewer subagents unasked cut session cost by about a third with no change in quality. The Fable 5.2 guide reports the same unasked reviews at `xhigh` and `max`, without a figure. The model still says when it judges a review worth its cost. |
-| A different model, no conclusion, quoted evidence | The review measurements on the delegation page. |
-| Report agents, models and tokens | Without the rule the user has to look the numbers up. In Claude Code 2.1.333 the token count of a background subagent arrives in the main conversation with its result. Two foreground subagents in a headless run returned none, so the rule asks for the count only where it was reported. |
+| "If you are a subagent" | General-purpose subagents load the instruction file. Without the sentence they read "I" as their caller and may start agents of their own. |
+| One conversation is the default | In the studies on the delegation page, parallel subagents bought a few points at about three times the cost on coding tasks, and lowered success where the work was sequential or the agents edited the same code. They pay for independent, reading-heavy work that is larger than one context. |
+| What the brief says, and checking the evidence | A subagent sees only its brief, and its report is a summary. Anthropic saw that without clear task descriptions "agents duplicate work, leave gaps", and advises to "check its evidence before you accept it." The page reader runs on Haiku by default, so a page the result depends on is read as text. |
+| `fable` or `opus`, at the saved effort level | The main conversation can pass any model when it starts a subagent. The one published measurement of cheaper workers covers bulk search through material far larger than one context. For other subagent work the sources contain no test showing that quality holds on a smaller model or a lower level. |
+| A review runs once, fresh, on the other model, without the conclusion | Each part has a measurement on the review page: a fresh session found more than a second look in the same session, a second round added false positives, a reviewer from another model family did better than the model reviewing itself, and a hint flipped a judge's correct verdicts. |
+| No reviews started on its own | Measured on Sonnet 5.5 at `max` effort: an instruction not to launch reviewer subagents unasked cut session cost by about a third with no change in quality. The model still says when it judges a review worth it. |
+| One line afterwards | The user sees which agents ran and on which model without looking it up. An earlier version also asked for token counts. It was dropped: the counts are not always returned to the main conversation, and `/usage` shows them. |
 
 ## Left out
 
 | What | Why |
 |---|---|
-| When to delegate, and the basic content of a brief | The Agent tool description already says both. |
+| A fixed number of agents | The published numbers are rules of thumb from 2025 models. "Start few" leaves the count to the task. |
 | A length limit for the subagent's reply | Nothing shows a limit is safe, and it can cut findings. |
-| A lower effort level or a smaller model for search subagents | Anthropic advises both for simple subagent work and publishes no figures for either. Without a test on the author's own tasks, nothing is lowered. |
+| A lower effort level or a smaller model for search subagents | See the fourth row above. Without a test on the author's own tasks, nothing is lowered. |
+| Rules for parallel editing, worktrees and workflows | They are choices for one task, made in the request. The delegation page describes them. |
 
 ## How to check the rule
 
-`check-claude-code.py` measures rule 1 and literal strings, so it cannot tell whether a brief was complete. The check for rule 5 is reading a transcript: no Agent call names `sonnet` or `haiku` or a lowered effort level unless the user asked, and the reply after a multi-agent run states how many agents ran and on which models.
+`check-claude-code.py` measures rule 1 and literal strings, so it cannot tell whether a brief was complete. The check for rule 5 is reading a transcript: no Agent call names `sonnet` or `haiku` or a lowered effort level unless the user asked, and the reply after a multi-agent run says which agents ran and on which model.
 
-One probe session on 1 December 2026, with the rule installed and a request for two subagents: both calls named `opus` and neither named an effort level. The reply gave the number of agents and the model, and said the token counts had not been returned. The probe had no run without the rule to compare against, and the built-in Explore agent would have run on Opus under a Fable session anyway, so it shows that the behaviour matches the rule and not that the rule caused it.
+One probe session on 1 December 2026, with an earlier version of the rule installed and a request for two subagents: both calls named `opus` and neither named an effort level, and the reply gave the number of agents and the model. The probe had no run without the rule to compare against, and the built-in Explore agent would have run on Opus under a Fable session anyway, so it shows that the behaviour matches the rule and not that the rule caused it.
