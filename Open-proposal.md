@@ -4,7 +4,7 @@ Written on 1 December 2026. None of this is in `setup-claude-code.md` or in the 
 
 1. The project memory does not reach subagents, and each project has its own memory. A preference that holds in every project has to be learned again in each one unless it is in the global file. See [How the instruction file loads](How-the-instruction-file-loads).
 2. Claude Code's built-in guidance already tells the model when to delegate and what a brief contains. It leaves the model and the effort level of a subagent to the instruction file. See [Delegating to subagents](Delegating-to-subagents).
-3. Rule 1 follows humanizer 3.1.0, and two later patterns are worth adding. See [Where rule 1 comes from](Where-rule-1-comes-from).
+3. Rule 1 follows humanizer 3.1.0, and three things humanizer has are worth adding. See [Where rule 1 comes from](Where-rule-1-comes-from).
 
 ## Changes to rule 1
 
@@ -54,20 +54,21 @@ Reason: the author's practice in several projects is a single line. This changes
 >
 > If you are a subagent, your reader is the agent that called you: do not start agents of your own, and skip what this file says about talking to me.
 >
-> A subagent sees none of this conversation and none of the project memory, and the Explore and Plan agents do not load this file. Besides the goal and the scope, a brief states the checks the answer must pass, what to do when information is missing (say it is missing), any rule from this file or fact from memory the work depends on, and a length for the reply.
+> A subagent sees none of this conversation and none of the project memory, and the Explore and Plan agents do not load this file. Besides the goal and the scope, a brief states the checks the answer must pass, what to do when information is missing (say it is missing), any rule from this file or fact from memory the work depends on, and the form of the reply.
 >
-> On every Agent call that is not a fork, set `model` and `effort`: `opus` at `medium` for search, extraction and inventory, `opus` at `high` for work that needs judgment. Planning, synthesis and the verdict stay with you.
+> Subagents run on `fable` or `opus`, at the effort level saved for that model. Do not pass a smaller model or a lower effort level to save tokens, because I have no test showing that quality holds there: change either only when I ask. Use `opus` for search, extraction and inventory, and the session's model for work that needs judgment. Planning, synthesis and the verdict stay with you.
 >
-> Start a review agent only when I ask for one. Run it on a top model other than the one the session runs on (`opus` from a Fable session, `fable` from an Opus session), give it the criteria and the artifact without your conclusion, and ask for each problem with the quoted evidence. Check against the source every finding that would change the result.
+> Start a review agent only when I ask for one: where it was measured, reviews a model started on its own added cost and no quality. If you judge a review worth its cost, say so in your report, with the reason. Run a review on the top model the session is not running on (`opus` from a Fable session, `fable` from an Opus session), give it the criteria and the artifact without your conclusion, and ask for each problem with the quoted evidence. Check against the source every finding that would change the result.
 >
 > After a run with more than one agent, say how many ran, on which models and how many tokens each used.
 
 | Sentence | Reason |
 |---|---|
 | "If you are a subagent" | General-purpose subagents load this file. Without the sentence they read "I" as their caller and may start reviewers of their own. |
-| What a brief states | The four items Claude Code's built-in guidance does not ask for. The goal and the scope are already covered there. |
-| `model` and `effort` on every call | A session at a high effort level otherwise passes that level, or an unknown one, to each subagent. One research run of six subagents used about 1.0 million tokens. |
-| Review only on request | The Opus 5 guide advises against using subagents to re-check your own work. The Fable 5.2 guide reports that at the `xhigh` and `max` effort levels the model used subagents to review its own work unasked. |
+| What a brief states | The four items Claude Code's built-in guidance does not ask for. The goal and the scope are already covered there. An earlier draft asked for a length limit on the reply. It was dropped: nothing shows a limit is safe, and it can cut findings. |
+| `fable` or `opus`, at the saved effort level | The main conversation can pass any model when it starts a subagent, so without the rule it may pick a smaller one for a task it judges simple. The sources on the [delegation page](Delegating-to-subagents) contain no test showing that quality holds on a smaller model or a lower level for subagent work. Effort needs no parameter, because a subagent already runs at the level saved for its model. |
+| `opus` for search, extraction and inventory | The built-in Explore agent makes the same choice under a Fable session. That is a default of the vendor, with no published measurement behind it. |
+| Review only on request | Measured on Sonnet 5.5 at `max` effort: an instruction not to launch reviewer subagents unasked cut session cost by about a third with no change in quality. The Fable 5.2 guide reports the same unasked reviews at `xhigh` and `max`, without a figure. The model still says when it judges a review worth its cost. |
 | A different model, no conclusion, quoted evidence | The review measurements on the delegation page. |
 | Report agents, models and tokens | In Claude Code 2.1.333 the token count of a background subagent arrives in the main conversation with its result. Without the rule the user has to look the numbers up. |
 
@@ -88,13 +89,13 @@ Each machine fact carries the date it was checked. A fact about installed tools 
 | A list of Romanian words that sell | The script measures English only, so the effect of the list could not be checked. |
 | Cutting the redundant sentences in rule 1 | By one estimate about 150 words repeat a neighbour. A cut should follow a measurement with `check-claude-code.py`, before and after. |
 | Humanizer 4.0.0's permission to add details | It conflicts with the rule to say when something is not known. |
+| A lower effort level or a smaller model for subagents | An earlier draft sent search subagents to `medium` effort. Anthropic advises lower settings for simple subagent work and publishes no figures for it. Without a test on the author's own tasks, nothing is lowered. |
 
 ## What cannot be checked yet
 
-The script measures rule 1 and literal strings. It cannot tell whether a brief was complete or whether the model chose the right subagent model. The check for rule 5 is reading a transcript: every Agent call that is not a fork names a model and an effort level, and the reply after a multi-agent run states the token totals.
+The script measures rule 1 and literal strings. It cannot tell whether a brief was complete or whether the model chose the right subagent model. The check for rule 5 is reading a transcript: no Agent call names `sonnet` or `haiku` or a lowered effort level unless the user asked, and the reply after a multi-agent run states the token totals.
 
 ## Open decisions
 
 1. Whether the commit rule changes to one line.
-2. Which model runs search and extraction subagents. The proposal says `opus` at `medium`. `sonnet` would use fewer tokens.
-3. Whether review stays on request only. The alternative is an automatic review before a large deliverable, which adds roughly one subagent run each time.
+2. Whether search subagents run on `opus` or on the session's model. From a Fable session the second choice costs more and rests on the same lack of a measurement.

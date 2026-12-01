@@ -26,9 +26,12 @@ The Claude Code documentation pages carry no date. They were read on 1 December 
 
 ## Pages
 
-1. [How the instruction file loads](How-the-instruction-file-loads): who receives it, how strictly it is followed, how long it should be, and how to measure a rule.
-2. [Writing a request](Writing-a-request): what a request contains, how to accept or correct a result, and what to leave out.
-3. [Delegating to subagents](Delegating-to-subagents): what a subagent sees, what it costs, when it pays, and how review by a second agent fails.
-4. [Cost](Cost): effort, the prompt cache, long sessions, and what an instruction file cannot change.
-5. [Where rule 1 comes from](Where-rule-1-comes-from): the writing rules, their sources, and what was left out.
-6. [Open proposal](Open-proposal): changes to the rules that are written and not yet applied.
+| Goal | Page | What it covers |
+|---|---|---|
+| Understand the model | [How a model works](How-a-model-works) | Eight properties of a language model and what each changes in how you work. |
+| Write a request | [Writing a request](Writing-a-request) | What a request contains, how to accept or correct a result, and what to leave out. |
+| Orchestrate | [Delegating to subagents](Delegating-to-subagents) | What a subagent sees, what it costs, when it pays, which model and effort it runs at, and how review by a second agent fails. |
+| Use it efficiently | [Cost](Cost) | Effort, the prompt cache, long sessions, and what an instruction file cannot change. |
+| Use it efficiently | [How the instruction file loads](How-the-instruction-file-loads) | Who receives the file, how strictly it is followed, how long it should be, and how to measure a rule. |
+| The rules here | [Where rule 1 comes from](Where-rule-1-comes-from) | The writing rules, their sources, and what was left out. |
+| The rules here | [Open proposal](Open-proposal) | Changes to the rules that are written and not yet applied. |

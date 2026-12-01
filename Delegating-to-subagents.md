@@ -41,9 +41,24 @@ Each call that starts a subagent can name a model and an effort level.
 - Model. "On an Agent tool call, the parameter takes a model alias, not a full model ID or `inherit`." The aliases are `fable`, `opus`, `sonnet` and `haiku`.
 - Effort. "When you ask Claude to run a non-fork subagent at a specific effort level, it can also pass an `effort` parameter for that invocation." The main conversation sets it only when you ask, in the request or in `CLAUDE.md`.
 - Forks keep the parent's model.
-- With no instruction, a subagent on the session's model runs at the session's effort level. For a subagent on another model the docs say "that level doesn't apply" and do not say on that line which level it gets.
 
-Advice on choosing: the costs page says "For simple subagent tasks, specify `model: haiku`". The Fable 5.2 guide says low effort suits "intelligent and fast subagents", and that "subagents can account for a large part of what a session costs, so check which model your subagents use by default."
+When the call names neither:
+
+- Model. A general-purpose subagent runs on the session's model. The built-in Explore agent does too, with one exception in the docs: "When the parent conversation runs Fable, Explore runs on Opus or stays on Fable, based on how you connect."
+- Effort. A subagent on the session's model runs at the session's level. For a subagent on another model the docs say "that level doesn't apply". In one session on Fable 5.2, with `xhigh` saved for Opus 5.5 in the settings file, six Opus subagents all ran at `xhigh` according to their transcripts (observed, Claude Code 2.1.333). The level saved for the subagent's own model applied.
+
+### What is known about a lower level or a smaller model
+
+| Claim | Kind | Source |
+|---|---|---|
+| Above `high`, the gain from more effort is small on coding and uneven elsewhere. The quotes are on the [Cost](Cost) page. | vendor test, no figures | Fable 5.2 prompting guide |
+| Lower effort levels tend to make fewer tool calls, and "The model is more likely to stop early at lower effort levels." | vendor description | Anthropic effort page; Fable 5.2 prompting guide |
+| `low` suits "intelligent and fast subagents". "For simple subagent tasks, specify `model: haiku`". | advice | Fable 5.2 prompting guide; Claude Code docs, costs page |
+| "subagents can account for a large part of what a session costs, so check which model your subagents use by default." | advice | Fable 5.2 prompting guide |
+
+The sources read for this page contain no test of a subagent task on which `xhigh` gives nothing, and none that compares a smaller model with Opus or Fable on subagent work. The advice to go lower comes without figures. One mechanism argues against lowering effort for research: the result depends on how many sources the subagent opens, and lower effort means fewer tool calls.
+
+The [open proposal](Open-proposal) therefore keeps subagents on Fable or Opus at the effort level saved for that model, and lowers neither to save tokens. Anthropic's advice for changing that is to "Run an effort sweep on your own evals": one brief with checks that can be scored, several runs at each level, the score and the token count side by side.
 
 ## Review by a second agent
 
@@ -55,6 +70,8 @@ The best practices page recommends a reviewer in a fresh context because "It isn
 | Judge models score models similar to themselves more favourably, and the mistakes of models grow more alike as capability rises. | measured | Goel et al., "Great Models Think Alike and this Undermines AI Oversight", arXiv 2502.04313, 6 February 2025 |
 | With majority voting, more calls raise performance on easy questions and lower it on hard ones. | measured | Chen et al., "Are More LLM Calls All You Need?", arXiv 2403.02419, 4 March 2024 |
 | Without external feedback, models struggle to correct their own reasoning, and performance sometimes drops after self-correction. | measured, 2023 models | Huang et al., "Large Language Models Cannot Self-Correct Reasoning Yet", arXiv 2310.01798, 3 October 2023 |
+| An instruction not to launch reviewer subagents unless the user asked "cut session cost by about a third, with no change in quality", on coding tasks at `max` effort. | measured, Sonnet 5.5 | Sonnet 5.5 prompting guide |
+| At `xhigh` and `max`, Fable 5.2 was seen using subagents "to review its own work". | vendor observation | Fable 5.2 prompting guide |
 | "A reviewer that's asked to find problems will always find something." | advice | Claude Code docs, best practices |
 | "do not use subagents to verify or double-check your own work." | advice | Opus 5 prompting guide |
 
@@ -63,7 +80,7 @@ What follows for practice:
 1. Give the reviewer the criteria and the thing to review, and leave out your own conclusion. The first row is the reason.
 2. Use a different model from the one that wrote the work when you can. The second row is the reason.
 3. Ask for each problem with the quoted evidence, then check against the source the findings that would change the result. Agreement between two agents is weak evidence, by rows two and three.
-4. Use review for a decision or a document where a second reading is worth its tokens, and skip it as a routine re-check.
+4. Start a review when the user asks for one. The fifth row is the one measured case of reviews a model starts on its own, and there they added cost and no quality.
 
 One run as an example: a reviewer on Opus 5.5 was given the proposed rule text and eight criteria, with no reasoning attached. It returned 13 gaps. Checking them against the files confirmed most of them, including two that would have changed behaviour in every session: a rule against characters that cannot be typed also banned Romanian diacritics, and a subagent reading the file would have started subagents of its own.
 
