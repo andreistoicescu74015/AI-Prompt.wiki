@@ -67,4 +67,6 @@ python check-claude-code.py "Does the cache here handle expiry? Check." --expect
 
 A rule that scores the same in both conditions changes nothing: the default behaviour already covers it, or the rule never fires. `--expect` checks a rule that requires a literal string, such as the "Assumption:" line of rule 2.
 
+One run of the first command on 1 December 2026, with two trials per condition, counted 0 violations with the file and 3 without it: two horizontal rules and one one-line paragraph. Every other marker was zero in both conditions, which on that prompt means the default behaviour already covered them. Two trials are a small sample.
+
 The script has limits. Of its 17 markers, seven are exact counts (em dash, en dash, curly quote, emoji, Title Case heading, bold label with a colon, horizontal rule). The other ten are patterns that miss cases, so a zero there means "not detected". The word patterns are English, so the script does not measure Romanian text. It cannot measure rules about behaviour, such as how a subagent is briefed.

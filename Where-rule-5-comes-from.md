@@ -14,7 +14,7 @@ The description of the Agent tool, which Claude Code loads in every session, alr
 >
 > Start a review agent only when I ask for one: where it was measured, reviews a model started on its own added cost and no quality. If you judge a review worth its cost, say so in your report, with the reason. Run a review on the top model the session is not running on (`opus` from a Fable session, `fable` from an Opus session), give it the criteria and the artifact without your conclusion, and ask for each problem with the quoted evidence. Check against the source every finding that would change the result.
 >
-> After a run with more than one agent, say how many ran, on which models and how many tokens each used.
+> After a run with more than one agent, say how many ran, on which models and, where the count was reported to you, how many tokens each used.
 
 ## The reason for each sentence
 
@@ -26,7 +26,7 @@ The description of the Agent tool, which Claude Code loads in every session, alr
 | `opus` for search, extraction and inventory | The built-in Explore agent makes the same choice under a Fable session. That is a default of the vendor, with no published measurement behind it. |
 | Review only on request | Measured on Sonnet 5.5 at `max` effort: an instruction not to launch reviewer subagents unasked cut session cost by about a third with no change in quality. The Fable 5.2 guide reports the same unasked reviews at `xhigh` and `max`, without a figure. The model still says when it judges a review worth its cost. |
 | A different model, no conclusion, quoted evidence | The review measurements on the delegation page. |
-| Report agents, models and tokens | In Claude Code 2.1.333 the token count of a background subagent arrives in the main conversation with its result. Without the rule the user has to look the numbers up. |
+| Report agents, models and tokens | Without the rule the user has to look the numbers up. In Claude Code 2.1.333 the token count of a background subagent arrives in the main conversation with its result. Two foreground subagents in a headless run returned none, so the rule asks for the count only where it was reported. |
 
 ## Left out
 
@@ -38,4 +38,6 @@ The description of the Agent tool, which Claude Code loads in every session, alr
 
 ## How to check the rule
 
-`check-claude-code.py` measures rule 1 and literal strings, so it cannot tell whether a brief was complete. The check for rule 5 is reading a transcript: no Agent call names `sonnet` or `haiku` or a lowered effort level unless the user asked, and the reply after a multi-agent run states the token totals.
+`check-claude-code.py` measures rule 1 and literal strings, so it cannot tell whether a brief was complete. The check for rule 5 is reading a transcript: no Agent call names `sonnet` or `haiku` or a lowered effort level unless the user asked, and the reply after a multi-agent run states how many agents ran and on which models.
+
+One probe session on 1 December 2026, with the rule installed and a request for two subagents: both calls named `opus` and neither named an effort level. The reply gave the number of agents and the model, and said the token counts had not been returned. The probe had no run without the rule to compare against, and the built-in Explore agent would have run on Opus under a Fable session anyway, so it shows that the behaviour matches the rule and not that the rule caused it.
