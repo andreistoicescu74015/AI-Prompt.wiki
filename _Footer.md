@@ -1,1 +1,1 @@
-[AI-Prompt](https://github.com/andreistoicescu74015/AI-Prompt): rules for Claude Code and a script that measures them. Each claim on these pages is marked measured or advice. Sources were read on 1 December 2026.
+[AI-Prompt](https://github.com/andreistoicescu74015/AI-Prompt): rules for Claude Code and a script that measures them. Each claim on these pages is marked measured or advice. Sources were read on 1 and 21 December 2026.

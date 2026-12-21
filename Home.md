@@ -9,7 +9,7 @@ Each claim carries one of two labels.
 - Measured: someone ran an experiment and published a number. The page gives the source and its date.
 - Advice: a vendor or an author recommends it and publishes no measurement.
 
-The Claude Code documentation pages carry no date. They were read on 1 December 2026, with Claude Code 2.1.333. Behaviour that depends on the version can change after that.
+The Claude Code documentation pages carry no date. They were read on 1 December 2026 with Claude Code 2.1.333, and again on 21 December 2026 with Claude Code 2.1.353. Behaviour that depends on the version can change after that.
 
 ## Words used on every page
 
@@ -34,5 +34,6 @@ The Claude Code documentation pages carry no date. They were read on 1 December 
 | Orchestrate | [Review by a second agent](Review-by-a-second-agent) | What a fresh reviewer adds, what is measured about it, and how to run one. |
 | Use it efficiently | [Cost](Cost) | Effort, the prompt cache, long sessions, and what an instruction file cannot change. |
 | Use it efficiently | [How the instruction file loads](How-the-instruction-file-loads) | Who receives the file, how strictly it is followed, how long it should be, and how to measure a rule. |
+| Document a project | [Documenting a project](Documenting-a-project) | Principles for documentation that stays true, the evidence behind them, and what the rules do about documentation. |
 | The rules here | [Where rule 1 comes from](Where-rule-1-comes-from) | The writing rules, their sources, and what was left out. |
 | The rules here | [Where rule 5 comes from](Where-rule-5-comes-from) | The rule on working with more than one agent, the reason for each paragraph, and what was left out. |

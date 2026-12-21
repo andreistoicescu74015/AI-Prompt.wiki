@@ -15,7 +15,7 @@ Two things follow. A fact that lives only in the project memory never reaches a 
 
 ## How strictly it is followed
 
-The file is advice to the model. The memory page says "Claude treats CLAUDE.md files as context, not enforced configuration", and "there's no guarantee of strict compliance, especially for vague or conflicting instructions." When two instructions contradict each other, "Claude may pick one arbitrarily."
+The file is advice to the model. The memory page says "Claude treats CLAUDE.md files as context, not enforced configuration", and "there's no guarantee of strict compliance, especially for vague or conflicting instructions." When two instructions contradict each other, "Claude may pick one arbitrarily." The same page says where the text goes: "CLAUDE.md content is delivered as a user message after the system prompt, not as part of the system prompt itself."
 
 A rule that must hold every time belongs in a mechanism Claude Code enforces, such as a permission rule in the settings file.
 
@@ -56,6 +56,21 @@ Claude Code reads the file at session start and keeps it in memory. After you ed
 
 `/context` lists what is in the context window, including which `CLAUDE.md` and memory files loaded. `/memory` opens those files.
 
+## How to audit the file
+
+Claude Code has an audit for instruction files. `/doctor prompt-audit` looks for "instructions written for older models, references to files or commands that don't exist, and files that contradict each other" (memory page; Claude Code 2.1.283 or later). It reports findings with proposed edits and changes nothing until you ask. To audit the global file, name it: `/doctor prompt-audit ~/.claude/CLAUDE.md`.
+
+The audit follows a guide that ships with Claude Code, `prompt-audit.md` in the `claude-api` skill. All of this is advice from that guide.
+
+- Its question for each line is "could the model already know this?"
+- It keeps what only the author knows: conventions, the quality bar, the reasons behind constraints. It also keeps a prohibition when the failure it prevents still happens on the model in use.
+- It treats as leftovers from older models: emphasis in capitals, "think step by step", "double-check your work" with no named check, and lists of banned phrases.
+- It does not accept the model's own opinion as proof: "Asking the model whether it needs an instruction is not a measurement." It asks for one change measured at a time, on real tasks, and for a new audit at every model release.
+
+The audit ran on the installed file on 21 December 2026, with Claude Code 2.1.353 on Fable 5.2. Its signals for emphasis in capitals, reasoning scaffolds, numeric limits, retired model names and standing delegation matched nothing, and rules 3, 4 and 5 had no findings. One finding came with a proposed edit: the list of sentence shapes in rule 1, which the audit reads as prohibitions against failures the models no longer show. The list stays, because the installed text is the text that was measured (see [Where rule 1 comes from](Where-rule-1-comes-from)).
+
+The best practices page gives a shorter test for a line you are about to add: "Could it find this by reading the code?" and "Would it actually go and look?" "If both are yes, leave it out." Under "What you can stop doing" the same page lists habits that current models no longer need: adding IMPORTANT or capitals, writing "think hard" or "be thorough", telling the model to keep going, and describing the architecture in the file.
+
 ## How to measure a rule
 
 `check-claude-code.py` runs one prompt several times in two conditions: normally, and with `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`, which starts Claude Code without any `CLAUDE.md`. It then counts rule 1 violations in each condition.
@@ -69,4 +84,9 @@ A rule that scores the same in both conditions changes nothing: the default beha
 
 One run of the first command on 1 December 2026, with two trials per condition, counted 0 violations with the file and 3 without it: two horizontal rules and one one-line paragraph. Every other marker was zero in both conditions, which on that prompt means the default behaviour already covered them. Two trials are a small sample.
 
-The script has limits. Of its 17 markers, seven are exact counts (em dash, en dash, curly quote, emoji, Title Case heading, bold label with a colon, horizontal rule). The other ten are patterns that miss cases, so a zero there means "not detected". The word patterns are English, so the script does not measure Romanian text. It cannot measure rules about behaviour, such as how a subagent is briefed.
+On 21 December 2026 the file was measured on `claude-fable-5-2` and `claude-opus-5-5`, three runs per condition. The marker counts are on [Where rule 1 comes from](Where-rule-1-comes-from). Two results concern the file as a whole.
+
+- Length. After a one-option rename, the report of Fable 5.2 averaged 198 words with the file and 91 without (six runs each). On Opus 5.5 the file made no such difference: 92 words with it and 88 without (three runs each). The extra text on Fable 5.2 is the assumption line and the list of checks that rule 2 asks for, and notes that the author's personal section asks for.
+- Scope. With the file, Fable 5.2 stopped editing documentation that a request did not name. See [Documenting a project](Documenting-a-project).
+
+The script has limits. Of its 19 markers, seven are exact counts (em dash, en dash, curly quote, emoji, Title Case heading, bold label with a colon, horizontal rule). The other twelve are patterns that miss cases, so a zero there means "not detected". The word patterns are English, so the script does not measure Romanian text. It cannot measure rules about behaviour, such as how a subagent is briefed.

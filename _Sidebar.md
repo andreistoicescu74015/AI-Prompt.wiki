@@ -5,5 +5,6 @@
 - [Review by a second agent](Review-by-a-second-agent)
 - [Cost](Cost)
 - [How the instruction file loads](How-the-instruction-file-loads)
+- [Documenting a project](Documenting-a-project)
 - [Where rule 1 comes from](Where-rule-1-comes-from)
 - [Where rule 5 comes from](Where-rule-5-comes-from)
