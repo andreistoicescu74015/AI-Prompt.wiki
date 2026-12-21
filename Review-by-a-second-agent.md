@@ -1,10 +1,10 @@
-A review by a second agent means giving finished work to an agent that did not produce it. The Claude Code docs give the reason: "A fresh reviewer does help, because it hasn't seen your reasoning", and "It isn't swayed by the reasoning that produced the code." The measurements show how much it helps and where it fails.
+A review by a second agent means giving finished work to an agent that did not produce it. The Claude Code docs give the reason: "A fresh reviewer does help, because it hasn't seen your reasoning". The measurements show how much it helps and where it fails.
 
 ## What is measured
 
 | Claim | Kind | Source |
 |---|---|---|
-| On 30 documents with 150 planted errors, a review in a fresh session found more than a second review in the same session (F1 28.6% against 21.7%). It was not significantly ahead of a single same-session review (27.1%). | measured, preprint, one author, one model | Song, arXiv 2603.12123, March 2026 |
+| On 30 artifacts (code, technical documents, presentation scripts) with 150 injected errors, a review in a fresh session found more than a second review in the same session (F1 28.6% against 21.7%). It was not significantly ahead of a single same-session review (27.1%). | measured, preprint, one author, one model | Song, arXiv 2603.12123, March 2026 |
 | A second round of review raised recall slightly and produced 62% more false positives. Precision fell from 0.30 to 0.20. | measured, preprint, one author | Song, arXiv 2603.16244, March 2026 |
 | On olympiad mathematics, a reviewer from another model family raised final accuracy from 52 to 64 percent. The same model reviewing itself rejected 35 percent of its own correct answers, against 2 percent for the other family. | measured, preprint, one author, 100 problems | Tanveer, arXiv 2609.04270, September 2026 |
 | On 116 coding tasks, Opus 4.7 reviewing GPT-5.5 drafts raised the pass rate from 71.6% to 89.7%. GPT-5.5 reviewing Opus 4.7 drafts lowered it from 91.4% to 82.8%. | measured, workshop paper, one model pair | Xiang et al., arXiv 2607.21656, July 2026 |
@@ -14,14 +14,14 @@ A review by a second agent means giving finished work to an agent that did not p
 | Without external feedback, models struggle to correct their own reasoning, and performance sometimes drops after self-correction. | measured, 2023 models | Huang et al., arXiv 2310.01798, 3 October 2023 |
 | An instruction not to launch reviewer subagents unless the user asked "cut session cost by about a third, with no change in quality", on coding tasks at `max` effort. | measured by the vendor, Sonnet 5.5 | Sonnet 5.5 prompting guide |
 
-Most of the first four rows are small studies, and the errors in the first were planted by the author. They agree on the direction and should not be read for their exact numbers.
+Most of the first four rows are small studies, and the errors in the first were injected by the author. They agree on the direction and should not be read for their exact numbers.
 
 ## What the vendors advise
 
-- "A verifier told only to check whether output is good, with no further criteria, will rubber-stamp the generator's output." (Anthropic, "Multi-agent coordination patterns", 10 April 2026)
+- "A verifier told only to check whether output is good, with no further criteria, will rubber-stamp the generator's output." (Anthropic, "Multi-agent coordination patterns: Five approaches and when to use them", 10 April 2026)
 - "A reviewer that's asked to find problems will always find something." (Claude Code docs, best practices)
 - "do not use subagents to verify or double-check your own work." (Opus 5 prompting guide)
-- "A second session is also the easiest independent reviewer you can get." (Claude Code docs, best practices)
+- "A second session also works as an independent reviewer." (Claude Code docs, best practices)
 - At `xhigh` and `max`, Fable 5.2 was seen using subagents "to review its own work" without being asked (Fable 5.2 prompting guide).
 
 ## What follows for practice

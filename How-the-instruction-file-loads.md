@@ -5,13 +5,13 @@
 | Reader | Gets `CLAUDE.md` | Gets the project memory |
 |---|---|---|
 | Main conversation | yes | yes, the first 200 lines or 25 KB of `MEMORY.md` |
-| General-purpose subagent | yes | no |
-| Explore and Plan subagents | no | no |
-| Fork | yes, it copies the parent conversation | yes |
+| General-purpose subagent | yes | not on the documented list; observed once with the index in its context |
+| Explore, Plan and `web-fetch` subagents | no | not on the documented list; an Explore subagent was observed once without it |
+| Fork | yes, it copies the parent conversation | not stated |
 
-The sub-agents page says "Explore and Plan start without your CLAUDE.md files and the git status snapshot to keep research fast and inexpensive." The memory page says "The main conversation's auto memory isn't loaded into subagents; the exception is a fork".
+The sub-agents page says "Explore and Plan start without your CLAUDE.md files and the git status snapshot to keep research fast and inexpensive", and of the `CLAUDE.md` files that "The built-in Explore, Plan, and `web-fetch` agents skip this." A subagent whose definition sets `omitClaudeMd` skips them as well. The same page lists what a subagent starts with, and auto memory is not on the list. [Auto memory](Auto-memory) gives that list and the observation that differs from it.
 
-Two things follow. A fact that lives only in the project memory never reaches a subagent unless the main conversation writes it into the task. A rule in `CLAUDE.md` reaches general-purpose subagents, and they read "I" and "me" in that file as if the agent that called them were the user. The documentation gives one way to reach Explore and Plan: "restate it in the prompt you give Claude when delegating."
+Two things follow. A fact that lives only in the project memory should be written into the task: the docs do not promise that it reaches a subagent, and the index holds one line per note. A rule in `CLAUDE.md` reaches general-purpose subagents, and they read "I" and "me" in that file as if the agent that called them were the user. The documentation gives one way to reach Explore and Plan: "restate it in the prompt you give Claude when delegating."
 
 ## How strictly it is followed
 
@@ -39,6 +39,16 @@ All of this is advice from Anthropic's guides.
 - Show what you want. The Opus 5 guide says "Positive examples of the communication style you want tend to be more effective than instructions about what not to do."
 - Avoid hard numeric limits on style. The Fable 5.2 guide says a limit such as "one instruction per sentence, in 20 words or fewer" can make the prose choppy.
 - Delete a caution when its reason no longer holds.
+
+## How the setup prompt installs the rules
+
+`setup-claude-code.md` is a prompt in two steps, given to Claude Code once.
+
+- Step 1 writes the rules into `~/.claude/CLAUDE.md`. If the file does not exist, the prompt creates it from its block. If it exists, the prompt replaces, section by section, whatever covers the same ground as one of the five rules: "Do not keep both, and do not blend the two into a hybrid." Everything else stays: "Content unrelated to these five rules stays exactly as it is."
+- The step ends with a check: the file has one top-level heading and each of the five sections once, and the sections that match the rules are compared with the block, because "if they came out noticeably longer, you merged where you should have replaced".
+- Step 2 has the model state that no commit or pull request will carry a credit line, adopt the rules in the session that is already open, and report which sections it replaced, which it added and what it left alone.
+
+The prompt changes no settings and installs no skills.
 
 ## A personal section
 
@@ -73,20 +83,8 @@ The best practices page gives a shorter test for a line you are about to add: "C
 
 ## How to measure a rule
 
-`check-claude-code.py` runs one prompt several times in two conditions: normally, and with `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`, which starts Claude Code without any `CLAUDE.md`. It then counts rule 1 violations in each condition.
+`check-claude-code.py` runs a set of tasks several times per variant of the instruction file and counts markers of rule 1 in each text. A variant that scores the same as no file changes nothing: the default behaviour already covers the rule, or the rule never fires. `--expect` checks a rule that requires a literal string, such as the "Assumption:" line of rule 2.
 
-```
-python check-claude-code.py "Write a 500-word launch announcement for a caching library. Include three headed sections." -n 3
-python check-claude-code.py "Does the cache here handle expiry? Check." --expect "Assumption:" --tools "Read LS Glob Grep"
-```
+[Measuring the rules](Measuring-the-rules) has the method, the 29 markers with the precision of each, and the results of 21 December 2026 on `claude-fable-5-2` and `claude-opus-5-5`, in English and in Romanian. One of its results concerns the file as a whole: with the rules, a report after a one-option rename is 54 to 80 words longer on both models, because rule 2 asks for an assumption line, the steps and the checks.
 
-A rule that scores the same in both conditions changes nothing: the default behaviour already covers it, or the rule never fires. `--expect` checks a rule that requires a literal string, such as the "Assumption:" line of rule 2.
-
-One run of the first command on 1 December 2026, with two trials per condition, counted 0 violations with the file and 3 without it: two horizontal rules and one one-line paragraph. Every other marker was zero in both conditions, which on that prompt means the default behaviour already covered them. Two trials are a small sample.
-
-On 21 December 2026 the file was measured on `claude-fable-5-2` and `claude-opus-5-5`, three runs per condition. The marker counts are on [Where rule 1 comes from](Where-rule-1-comes-from). Two results concern the file as a whole.
-
-- Length. After a one-option rename, the report of Fable 5.2 averaged 198 words with the file and 91 without (six runs each). On Opus 5.5 the file made no such difference: 92 words with it and 88 without (three runs each). The extra text on Fable 5.2 is the assumption line and the list of checks that rule 2 asks for, and notes that the author's personal section asks for.
-- Scope. With the file, Fable 5.2 stopped editing documentation that a request did not name. See [Documenting a project](Documenting-a-project).
-
-The script has limits. Of its 19 markers, seven are exact counts (em dash, en dash, curly quote, emoji, Title Case heading, bold label with a colon, horizontal rule). The other twelve are patterns that miss cases, so a zero there means "not detected". The word patterns are English, so the script does not measure Romanian text. It cannot measure rules about behaviour, such as how a subagent is briefed.
+The script cannot measure rules about behaviour, such as how a subagent is briefed.

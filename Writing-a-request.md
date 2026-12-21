@@ -112,19 +112,19 @@ The last row sets the limit of this section: wording the question neutrally remo
 | What | Why |
 |---|---|
 | A title: "you are a senior programmer" | A title adds no facts. On graduate-level questions, an expert persona matched to the subject had no significant effect on accuracy for five of the six models tested (measured; Basil et al., arXiv 2512.05858, 5 December 2025). A sentence that states the responsibility does change behaviour: in Anthropic's tests, "You are the owner and long-term maintainer of this codebase" raised the share of runs that consolidated duplicated code from under 10 percent to about 75 percent (measured; Fable 5.2 prompting guide). |
-| A magic phrase: "take a deep breath and work step by step" | The gain was measured on PaLM 2 in 2023: 80.2% on GSM8K against 71.8% for "Let's think step by step" (measured; Yang et al., "Large Language Models as Optimizers", arXiv 2309.03409, 7 September 2023). For reasoning models OpenAI recommends to "keep prompts simple and direct" and to "avoid chain-of-thought prompts" (advice). Test the effect on the model you use. |
+| A magic phrase: "take a deep breath and work step by step" | The gain was measured on PaLM 2 in 2023: 80.2% on GSM8K against 71.8% for "Let's think step by step" (measured; Yang et al., "Large Language Models as Optimizers", arXiv 2309.03409, 7 September 2023). For reasoning models OpenAI's guide says "Keep prompts clear and direct" and "Avoid chain-of-thought prompts" (advice). Test the effect on the model you use. |
 | A request to write out its reasoning: "show all your reasoning" | Ask for a short explanation of the result. Roweb's module advises "Ask AI to explain its choices", which works in that short form. For the full reasoning, the Fable 5.2 guide says: "If your prompts, skills, or tool descriptions ask the model to write out its reasoning in the response, remove those instructions." Such a request can be declined with the refusal category `reasoning_extraction` (documented behaviour). |
 | All the context you have | Relevant, ordered context helps. Duplicates and outdated material take attention away from it (advice, Spinu's course). Roweb's module says the opposite, "More context always produces better, more predictable results." The Claude Code best practices page sides with Spinu: every line of an instruction file "takes a little of Claude's attention on *every* task, whether it's relevant or not." |
 | The requirements spread over several messages | See the 39% figure above. Give one complete brief, then split only the execution. |
 
 ## What rule 2 asks of the model
 
-Three sentences in rule 2 of the instruction file turn steps from this page into things the model does without being asked.
+Three paragraphs in rule 2 of the instruction file turn steps from this page into things the model does without being asked. [Where rule 2 comes from](Where-rule-2-comes-from) covers the whole rule.
 
 | Rule 2 says | Step on this page |
 |---|---|
-| Report each stated check as pass, fail or not verifiable, with the command output or the quoted passage beside it. | Acceptance |
-| Give a verdict, then the strongest case against it and the evidence that would change it. Change the verdict for new evidence, not for pushback. | Asking for an opinion |
-| When the same correction has failed twice, say that a new session would do better and list what to carry into it. | A new conversation |
+| "When a task has stated checks, report each one as pass, fail or not verifiable, with the command output or the quoted passage beside it." | Acceptance |
+| "When I ask what you think of a proposal, give your verdict, then the strongest case against it and the evidence that would change your mind, whoever proposed it. Change the verdict for new evidence, not because I pushed back." | Asking for an opinion |
+| "When the same correction has failed twice, say that a new session would do better and list what to carry into it: the goal, the sources, the checks, the decisions and the open questions." | A new conversation |
 
 The rule does not tell the model to rerun a failed check after a correction. The Opus 5 guide says instructions to re-check "compound with the model's own behavior and add cost without improving results."

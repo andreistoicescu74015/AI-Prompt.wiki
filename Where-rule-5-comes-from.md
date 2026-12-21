@@ -19,12 +19,12 @@ Rule 5, "How you work with more than one agent", is good practice in six short p
 | Paragraph | Reason |
 |---|---|
 | "If you are a subagent" | General-purpose subagents load the instruction file. Without the sentence they read "I" as their caller and may start agents of their own. |
-| One conversation is the default | In the studies on the delegation page, parallel subagents bought a few points at about three times the cost on coding tasks, and lowered success where the work was sequential or the agents edited the same code. They pay for independent, reading-heavy work that is larger than one context. |
-| What the brief says, and checking the evidence | A subagent sees only its brief, and its report is a summary. Anthropic saw that without clear task descriptions "agents duplicate work, leave gaps", and advises to "check its evidence before you accept it." The page reader runs on Haiku by default, so a page the result depends on is read as text. |
-| `fable` or `opus`, at the saved effort level | The main conversation can pass any model when it starts a subagent. The one published measurement of cheaper workers covers bulk search through material far larger than one context. For other subagent work the sources contain no test showing that quality holds on a smaller model or a lower level. |
+| One conversation is the default | In the studies on the delegation page, parallel subagents bought a few points at about three times the cost on coding tasks, and lowered success on some benchmarks and where two agents edited the same code. They pay for independent, reading-heavy work that is larger than one context. |
+| What the brief says, and checking the evidence | A subagent sees none of the main conversation's replies or tool results, and its report is a summary. Anthropic saw that without clear task descriptions "agents duplicate work, leave gaps", and advises to "check its evidence before you accept it." The page reader runs on Haiku by default, so a page the result depends on is read as text. |
+| `fable` or `opus`, at the saved effort level | The main conversation can pass any model alias when it starts a subagent. The one published measurement of cheaper workers covers bulk search through material far larger than one context. For other subagent work the sources contain no test showing that quality holds on a smaller model or a lower level. |
 | A review runs once, fresh, on the other model, without the conclusion | Each part has a measurement on the review page: a fresh session found more than a second look in the same session, a second round added false positives, a reviewer from another model family did better than the model reviewing itself, and a hint flipped a judge's correct verdicts. |
 | No reviews started on its own | Measured on Sonnet 5.5 at `max` effort: an instruction not to launch reviewer subagents unasked cut session cost by about a third with no change in quality. The model still says when it judges a review worth it. |
-| One line afterwards | The user sees which agents ran and on which model without looking it up. An earlier version also asked for token counts. It was dropped: the counts are not always returned to the main conversation, and `/usage` shows them. |
+| One line afterwards | The user sees which agents ran and on which model without looking it up. An earlier version also asked for token counts. It was dropped: in the author's sessions the counts did not always reach the main conversation (observed), and `/usage` shows the share of recent usage that came from subagents. |
 
 ## Left out
 
@@ -42,3 +42,9 @@ Rule 5, "How you work with more than one agent", is good practice in six short p
 One probe session on 1 December 2026, with this rule installed and a request for two subagents: both calls named `opus` and neither named an effort level. The main conversation then checked each result itself, with a file search and a line count of its own, and its reply ended by saying that two agents had run, both on `opus`. A probe with an earlier version of the rule, which lacked the sentence about checking evidence, had ended with the remark that the figures came from the subagents and had not been checked.
 
 These are two single runs. The built-in Explore agent would have run on Opus under a Fable session anyway, so the model choice matches the rule without showing that the rule caused it.
+
+## What a subagent was seen to start with
+
+On 21 December 2026, on Claude Code 2.1.354, a general-purpose subagent was asked what its context held. It quoted the user's three messages to the main conversation, the first lines of the project's `MEMORY.md` and the first heading of `CLAUDE.md`, all word for word, and it held no reply or tool result of the main conversation. An Explore subagent held neither `MEMORY.md` nor `CLAUDE.md`. Each is a single run.
+
+The third paragraph of the rule opens with "A subagent starts with none of this conversation and none of the project memory". For the general-purpose type that is stricter than what was observed. The instruction that follows does not depend on it: what the main conversation found and decided reaches a subagent only through the brief.
