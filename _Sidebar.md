@@ -1,4 +1,3 @@
 - [Home](Home)
 - [The rules](The-rules)
-- [Measurements](Measurements)
-- [Working with Claude Code](Working-with-Claude-Code)
+- [Method and limits](Method-and-limits)
