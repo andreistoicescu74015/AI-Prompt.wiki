@@ -10,7 +10,7 @@ What is worth doing when you work with Claude Code, in the order you meet it. Th
 ## While it works
 
 - One conversation is the default. On coding tasks, parallel subagents raised pass rates by about 1 to 5 points at up to 3.8 times the cost (measured, preprint; Lyu et al., arXiv 2611.33893). Two agents editing the same code passed 16% of cases against 62% for one agent (measured, preprint; Mediratta et al., arXiv 2611.00314).
-- Use subagents for work that is independent and mostly reading. A fresh subagent gets none of the main conversation's replies, so the brief carries the goal, the limits, the checks and one more line: "Mark anything you couldn't confirm, and say where you looked" (advice; Anthropic's post on Opus 5.5).
+- Use subagents for work that is independent and mostly reading. A fresh subagent gets none of the main conversation's replies, so the brief carries the goal, the limits, the checks and one more line: "Mark anything you couldn't confirm, and say where you looked" (advice; Addy Osmani, claude.dev blog).
 - Clear between unrelated tasks: "a one-line question in a session that has been open all day still draws usage for the whole conversation."
 
 ## When it comes back
