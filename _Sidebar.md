@@ -1,3 +1,2 @@
 - [Home](Home)
 - [The rules](The-rules)
-- [Method and limits](Method-and-limits)
